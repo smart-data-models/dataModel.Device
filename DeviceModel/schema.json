@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$schemaVersion": "0.0.3",
+  "$schemaVersion": "0.0.4",
   "modelTags": "",
   "$id": "https://smart-data-models.github.io/dataModel.Device/DeviceModel/schema.json",
   "title": " Smart Data Models - Device Model schema",
@@ -19,11 +19,29 @@
     {
       "properties": {
         "type": {
-          "type": "string",
-          "enum": [
-            "DeviceModel"
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "DeviceModel"
+              ],
+              "description": "Property. NGSI Entity type. It has to be DeviceModel"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "Property. One of the NGSI-LD entity types"
+              },
+              "contains": {
+                "const": "DeviceModel"
+              },
+              "minItems": 1,
+              "uniqueItems": true,
+              "description": "Property. NGSI-LD entity types (multi-typing, ETSI GS CIM 009 clause 4.16). It has to contain DeviceModel"
+            }
           ],
-          "description": "Property. NGSI Entity type. it has to be DeviceModel"
+          "description": "Property. NGSI Entity type. It has to be DeviceModel or, with NGSI-LD multi-typing, an array of types that contains DeviceModel"
         },
         "deviceClass": {
           "type": "string",
