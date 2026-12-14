@@ -7,7 +7,7 @@ Version: 0.0.1
 Data model for the Ultra Wideband (UWB) Anchor which are electronic devices that detect UWB pulses emitted by UWB Tags and forward them to the location server for calculating tag positions.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.Device/UWBAnchor/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.Device/UWBAnchor/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.Device/blob/master/UWBAnchor/doc/spec.md)
 
