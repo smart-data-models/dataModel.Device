@@ -1,52 +1,148 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    PrivacyObject: 
-      $ref: "https://smart-data-models.github.io/dataModel.Device/PrivacyObject/model.yaml#/PrivacyObject"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Device/PrivacyObject/swagger.yaml
 info:
-  description:  |
-    Information about privacy for an IoT device
   title: PrivacyObject
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - PrivacyObject
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Device/PrivacyObject/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Device/PrivacyObject/examples/example-normalized.jsonld"
+  description: Information about privacy for an IoT device
+  version: 0.0.1
+externalDocs:
+  description: PrivacyObject data model
+  url: https://github.com/smart-data-models/dataModel.Device/tree/master/PrivacyObject
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getPrivacyObjectEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - PrivacyObject
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/PrivacyObject'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Device/PrivacyObject/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:PrivacyObject:1044_parking
+                    type: PrivacyObject
+                    category:
+                    - sensor
+                    crossborderTransfer: None
+                    description: Electromagnetic and ultrasonic sensor
+                    floor: 0
+                    image: http://www.example.com/device1.jpg
+                    isIndoor: false
+                    isPersonalData: false
+                    legitimateInterest: Facilitate and understand parking habits
+                    location:
+                      type: Point
+                      coordinates:
+                      - 46.18311
+                      - 6.14132
+                    name: 1004_parking
+                    owner:
+                    - ngsi-ld:city:CityofCarouge
+                    purpose: Detecting the presence of a vehicle on a parking slot.
+                    recipientList:
+                    - urn:ngsi-ld:User:CommunalAdministration
+                    - urn:ngsi-ld:User:Motorists
+                    refDevice: Device:1044_parking
+                    retentionPeriod: < 1 month
+                    user: urn:ngsi-ld:User:abcdef
+                    '@context':
+                    - https://smart-data-models.github.io/data-models/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Device/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Device/PrivacyObject/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:PrivacyObject:1044_parking
+                    type: PrivacyObject
+                    category:
+                      type: Property
+                      value:
+                      - sensor
+                    crossborderTransfer:
+                      type: Property
+                      value: None
+                    description:
+                      type: Property
+                      value: Electromagnetic and ultrasonic sensor
+                    floor:
+                      type: Property
+                      value: 0
+                    image:
+                      type: Property
+                      value: http://www.example.com/device1.jpg
+                    isIndoor:
+                      type: Property
+                      value: false
+                    isPersonalData:
+                      type: Property
+                      value: false
+                    legitimateInterest:
+                      type: Property
+                      value: Facilitate and understand parking habits
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 46.18311
+                        - 6.14132
+                    name:
+                      type: Property
+                      value: 1004_parking
+                    owner:
+                      type: Property
+                      value:
+                      - ngsi-ld:city:CityofCarouge
+                    purpose:
+                      type: Property
+                      value: Detecting the presence of a vehicle on a parking slot.
+                    recipientList:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:User:CommunalAdministration
+                      - urn:ngsi-ld:User:Motorists
+                    refDevice:
+                      type: Relationship
+                      object: Device:1044_parking
+                    retentionPeriod:
+                      type: Property
+                      value: < 1 month
+                    user:
+                      type: Property
+                      value: urn:ngsi-ld:User:abcdef
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Device/master/context.jsonld
+components:
+  schemas:
+    PrivacyObject:
+      $ref: https://smart-data-models.github.io/dataModel.Device/PrivacyObject/model.yaml#/PrivacyObject

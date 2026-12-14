@@ -1,0 +1,87 @@
+---
+# Copyleft (c) 2022 Contributors to Smart Data Models initiative
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Device/Modbus/swagger.yaml
+info:
+  title: Modbus
+  description: This entity contains a harmonised description of a modbus payload adapted from the modbus application protocol v1.1.b3
+  version: 0.0.1
+externalDocs:
+  description: Modbus data model
+  url: https://github.com/smart-data-models/dataModel.Device/tree/master/Modbus
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getModbusEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Modbus
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Modbus'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Device/Modbus/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:device1:coil:0013
+                    type: Modbus
+                    memoryAddress: '0013'
+                    unitId: device1
+                    primaryTable: coil
+                    protocolId: '0'
+                    value: '0'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Device/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Device/Modbus/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:device1:coil:0013
+                    type: Modbus
+                    memoryAddress:
+                      type: Property
+                      value: '0013'
+                    unitId:
+                      type: Property
+                      value: device1
+                    primaryTable:
+                      type: Property
+                      value: coil
+                    protocolId:
+                      type: Property
+                      value: '0'
+                    value:
+                      type: Property
+                      value: '0'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Device/master/context.jsonld
+components:
+  schemas:
+    Modbus:
+      $ref: https://smart-data-models.github.io/dataModel.Device/Modbus/model.yaml#/Modbus

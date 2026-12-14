@@ -1,52 +1,99 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    SenseHat: 
-      $ref: "https://smart-data-models.github.io/dataModel.Device/SenseHat/model.yaml#/SenseHat"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Device/SenseHat/swagger.yaml
 info:
-  description:  |
-    Data model for Sense Hat sensor readings for an array of sensing capabilities for Raspberry Pi.
   title: SenseHat
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - SenseHat
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Device/SenseHat/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Device/SenseHat/examples/example-normalized.jsonld"
+  description: Data model for Sense Hat sensor readings for an array of sensing capabilities for Raspberry Pi.
+  version: 0.0.1
+externalDocs:
+  description: SenseHat data model
+  url: https://github.com/smart-data-models/dataModel.Device/tree/master/SenseHat
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getSenseHatEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - SenseHat
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/SenseHat'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Device/SenseHat/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:SenseHat:a46287851
+                    type: SenseHat
+                    humidity: 23.268531799316406
+                    temperature: 41.94333267211914
+                    pressure: 1.003642578125
+                    raspSn: 1000000012e4e48d
+                    accelerometer:
+                      x: 0.13770928978919983
+                      y: 0.006312606856226921
+                      z: 0.973325252532959
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Device/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Device/SenseHat/examples/example-normalized.jsonld'
+                  value:
+                  - id: SenseHat:a46287851
+                    type: SenseHat
+                    humidity:
+                      type: Property
+                      value: 23.268531799316406
+                    temperature:
+                      type: Property
+                      value: 41.94333267211914
+                    pressure:
+                      type: Property
+                      value: 1.003642578125
+                    raspSn:
+                      type: Property
+                      value: 1000000012e4e48d
+                    accelerometer:
+                      type: Property
+                      value:
+                        x:
+                          type: Property
+                          value: 0.13770928978919983
+                        y:
+                          type: Property
+                          value: 0.006312606856226921
+                        z:
+                          type: Property
+                          value: 0.973325252532959
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Device/master/context.jsonld
+components:
+  schemas:
+    SenseHat:
+      $ref: https://smart-data-models.github.io/dataModel.Device/SenseHat/model.yaml#/SenseHat

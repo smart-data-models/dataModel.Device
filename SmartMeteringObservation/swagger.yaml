@@ -1,52 +1,129 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    SmartMeteringObservation: 
-      $ref: "https://smart-data-models.github.io/dataModel.Device/SmartMeteringObservation/model.yaml#/SmartMeteringObservation"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Device/SmartMeteringObservation/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a Smart Meter Observation, generally applicable for Smart Homes, Industry, Cities and Agriculture. It is based mostly in the GSMA entity definition but it is extended
   title: SmartMeteringObservation
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - SmartMeteringObservation
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Device/SmartMeteringObservation/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Device/SmartMeteringObservation/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a Smart Meter Observation, generally applicable for Smart Homes, Industry, Cities and Agriculture. It is based mostly in the GSMA entity definition but it is extended
+  version: 0.0.2
+externalDocs:
+  description: SmartMeteringObservation data model
+  url: https://github.com/smart-data-models/dataModel.Device/tree/master/SmartMeteringObservation
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getSmartMeteringObservationEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - SmartMeteringObservation
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/SmartMeteringObservation'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Device/SmartMeteringObservation/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:SmartMeter:8ac0db56-9adf-11e8-ad67-e7308e2e8b15
+                    type: SmartMeteringObservation
+                    address:
+                      addressLocality: London
+                      postalCode: EC4N 8AF
+                      streetAddress: 25 Walbrook
+                    dataProvider: https://provider.example.com
+                    entityVersion: '2.0'
+                    image: urn:ngsi:iVBORw0KGgoAAAANSUhEUgAAAGcAAABkCAIAAAAUt...ErkJggg==
+                    location:
+                      type: Point
+                      coordinates:
+                      - -103.9904
+                      - 39.7564
+                    meterType: Electricity
+                    offPeakConsumption: 8.0
+                    peakConsumption: 9.3
+                    powerFactor: 0.98
+                    refDevice: urn:ngsi-ld:Device:7a0708f6-9668-11e8-8f77-abc2b62ebaac
+                    source: https://source.example.com
+                    totalConsumption: 7.0
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Device/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Device/SmartMeteringObservation/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:SmartMeter:8ac0db56-9adf-11e8-ad67-e7308e2e8b15
+                    type: SmartMeteringObservation
+                    address:
+                      type: Property
+                      value:
+                        addressLocality: London
+                        postalCode: EC4N 8AF
+                        streetAddress: 25 Walbrook
+                    dataProvider:
+                      type: Property
+                      value: https://provider.example.com
+                    entityVersion:
+                      type: Property
+                      value: '2.0'
+                    image:
+                      type: Property
+                      value: urn:ngsi:iVBORw0KGgoAAAANSUhEUgAAAGcAAABkCAIAAAAUt...ErkJggg==
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -103.9904
+                        - 39.7564
+                    meterType:
+                      type: Property
+                      value: Electricity
+                    offPeakConsumption:
+                      type: Property
+                      value: 8.0
+                    peakConsumption:
+                      type: Property
+                      value: 9.3
+                    powerFactor:
+                      type: Property
+                      value: 0.98
+                    refDevice:
+                      type: Relationship
+                      object: urn:ngsi-ld:Device:7a0708f6-9668-11e8-8f77-abc2b62ebaac
+                    source:
+                      type: Property
+                      value: https://source.example.com
+                    totalConsumption:
+                      type: Property
+                      value: 7.0
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Device/master/context.jsonld
+components:
+  schemas:
+    SmartMeteringObservation:
+      $ref: https://smart-data-models.github.io/dataModel.Device/SmartMeteringObservation/model.yaml#/SmartMeteringObservation
