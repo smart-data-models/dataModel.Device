@@ -1,52 +1,135 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    DeviceOperation: 
-      $ref: "https://smart-data-models.github.io/dataModel.Device/DeviceOperation/model.yaml#/DeviceOperation"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Device/DeviceOperation/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic device operation entity. The device operation entity contains dynamic data reported by a device and is therefore applicable to all IoT segments and related IoT applications.
   title: DeviceOperation
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - DeviceOperation
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Device/DeviceOperation/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Device/DeviceOperation/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic device operation entity. The device operation entity contains dynamic data reported by a device and is therefore applicable to all IoT segments and related IoT applications.
+  version: 0.0.1
+externalDocs:
+  description: DeviceOperation data model
+  url: https://github.com/smart-data-models/dataModel.Device/tree/master/DeviceOperation
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getDeviceOperationEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - DeviceOperation
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/DeviceOperation'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Device/DeviceOperation/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:DeviceOperation:27577638-bd8a-4732-b418-fc8b949a0b0f
+                    type: DeviceOperation
+                    addressedAt: '2016-08-28T10:18:16Z'
+                    dataProvider: https://provider.example.com
+                    description: Backup battery needs replacement
+                    device: urn:ngsi-ld:Device:2033a7c7-d31b-48e7-91c2-014dc426c29e
+                    endedAt: '2016-08-28T10:18:16Z'
+                    operationType: fault
+                    operator: urn:ngsi-ld:Person:fe018d4e-46f8-11e8-ae6b-df5577f85836
+                    plannedEndAt: '2016-08-28T10:18:16Z'
+                    plannedStartAt: '2016-08-22T10:18:16Z'
+                    reportedAt: '2016-08-28T10:18:16Z'
+                    result: ok
+                    source: https://source.example.com
+                    startedAt: '2016-08-22T10:18:16Z'
+                    status: ongoing
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Device/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Device/DeviceOperation/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:DeviceOperation:27577638-bd8a-4732-b418-fc8b949a0b0f
+                    type: DeviceOperation
+                    addressedAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-08-28T10:18:16Z'
+                    dataProvider:
+                      type: Property
+                      value: https://provider.example.com
+                    description:
+                      type: Property
+                      value: Backup battery needs replacement
+                    device:
+                      type: Relationship
+                      object: urn:ngsi-ld:Device:2033a7c7-d31b-48e7-91c2-014dc426c29e
+                    endedAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-08-28T10:18:16Z'
+                    operationType:
+                      type: Property
+                      value: fault
+                    operator:
+                      type: Relationship
+                      object: urn:ngsi-ld:Person:fe018d4e-46f8-11e8-ae6b-df5577f85836
+                    plannedEndAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-08-28T10:18:16Z'
+                    plannedStartAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-08-22T10:18:16Z'
+                    reportedAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-08-28T10:18:16Z'
+                    result:
+                      type: Property
+                      value: ok
+                    source:
+                      type: Property
+                      value: https://source.example.com
+                    startedAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-08-22T10:18:16Z'
+                    status:
+                      type: Property
+                      value: ongoing
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Device/master/context.jsonld
+components:
+  schemas:
+    DeviceOperation:
+      $ref: https://smart-data-models.github.io/dataModel.Device/DeviceOperation/model.yaml#/DeviceOperation

@@ -1,52 +1,146 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Device: 
-      $ref: "https://smart-data-models.github.io/dataModel.Device/Device/model.yaml#/Device"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Device/Device/swagger.yaml
 info:
-  description:  |
-    An apparatus (hardware + software + firmware) intended to accomplish a particular task (sensing the environment, actuating, etc.).
   title: Device
-  version: "0.0.10"
-openapi: "3.0.0"
-
+  description: An apparatus (hardware + software + firmware) intended to accomplish a particular task (sensing the environment, actuating, etc.).
+  version: 0.0.10
+externalDocs:
+  description: Device data model
+  url: https://github.com/smart-data-models/dataModel.Device/tree/master/Device
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
 paths:
   /ngsi-ld/v1/entities:
     get:
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
+      operationId: getDeviceEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
       parameters:
-        -
-          in: query
-          name: type
-          required: true
-          schema:
-            enum:
-              - Device
-            type: string
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Device
       responses:
-        ? "200"
-        :
+        '200':
+          description: OK
           content:
             application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Device'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
               examples:
                 keyvalues:
-                  summary: "Key-Values Pairs"
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Device/Device/examples/example.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.Device/Device/examples/example.json"
+                  - id: urn:ngsi-ld:Device:device-9845A
+                    type: Device
+                    batteryLevel: 0.75
+                    batteryTemperature: 34.1
+                    deviceCategory:
+                    - sensor
+                    controlledAsset:
+                    - urn:ngsi-ld::wastecontainer-Osuna-100
+                    controlledProperty:
+                    - fillingLevel
+                    - temperature
+                    dateFirstUsed: '2014-09-11T11:00:00Z'
+                    depth: 3
+                    deviceState: ok
+                    direction: Outlet
+                    distance: 20
+                    ipAddress:
+                    - 192.14.56.78
+                    mcc: '214'
+                    mnc: '07'
+                    owner:
+                    - http://person.org/leon
+                    refDeviceModel: urn:ngsi-ld:DeviceModel:myDevice-wastecontainer-sensor-345
+                    rssi: 0.86
+                    serialNumber: 9845A
+                    value: l%3D0.22%3Bt%3D21.2
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Device/master/context.jsonld
                 normalized:
-                  summary: "Normalized NGSI-LD"
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Device/Device/examples/example-normalized.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.Device/Device/examples/example-normalized.jsonld"
-          description: OK
-      tags:
-        - ngsi-ld
-tags:
-  -
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+                  - id: urn:ngsi-ld:Device:device-9845A
+                    type: Device
+                    batteryLevel:
+                      type: Property
+                      value: 0.75
+                    batteryTemperature:
+                      type: Property
+                      value: 34.1
+                      unitCode: CEL
+                    deviceCategory:
+                      type: Property
+                      value:
+                      - sensor
+                    controlledAsset:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld::wastecontainer-Osuna-100
+                    controlledProperty:
+                      type: Property
+                      value:
+                      - fillingLevel
+                      - temperature
+                    dateFirstUsed:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2014-09-11T11:00:00Z'
+                    deviceState:
+                      type: Property
+                      value: ok
+                    ipAddress:
+                      type: Property
+                      value:
+                      - 192.14.56.78
+                    mcc:
+                      type: Property
+                      value: '214'
+                    mnc:
+                      type: Property
+                      value: '07'
+                    owner:
+                      type: Property
+                      value:
+                      - http://person.org/leon
+                    refDeviceModel:
+                      type: Relationship
+                      object: urn:ngsi-ld:DeviceModel:myDevice-wastecontainer-sensor-345
+                    rssi:
+                      type: Property
+                      value: 0.86
+                    serialNumber:
+                      type: Property
+                      value: 9845A
+                    value:
+                      type: Property
+                      value: l%3D0.22%3Bt%3D21.2
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Device/master/context.jsonld
+components:
+  schemas:
+    Device:
+      $ref: https://smart-data-models.github.io/dataModel.Device/Device/model.yaml#/Device

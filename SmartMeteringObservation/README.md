@@ -7,7 +7,7 @@ Version: 0.0.2
 This entity contains a harmonised description of a Smart Meter Observation, generally applicable for Smart Homes, Industry, Cities and Agriculture. It is based mostly in the GSMA entity definition but it is extended
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.Device/SmartMeteringObservation/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.Device/SmartMeteringObservation/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.Device/blob/master/SmartMeteringObservation/doc/spec.md)
 

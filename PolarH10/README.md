@@ -7,7 +7,7 @@ Version: 0.1.0
 A Data Model of Polar H10 Heart Rate Sensor with RR, HRV, HR, and ECG
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.Device/PolarH10/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.Device/PolarH10/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.Device/blob/master/PolarH10/doc/spec.md)
 
